@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Stitch Brand & Surface Colors */
+  --color-caramel: #C68B59;
+  --color-success: #2E6F40;
+  --color-on-success: #FFFFFF;
+  --color-warning: #9A5B13;
+  --color-on-warning: #FFFFFF;
+  --color-veg: #2E6F40;
+  --color-non-veg: #BA1A1A;
+
+  --color-light-primary: #321716;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #4A2C2A;
+  --color-light-on-primary-container: #F5DCD9;
+
+  --color-light-secondary: #845326;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #F7DEC8;
+  --color-light-on-secondary-container: #4D2700;
+
+  --color-light-tertiary: #1F392E;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #D9F0E3;
+  --color-light-on-tertiary-container: #082319;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #FCF9F4;
+  --color-light-on-background: #1C1C19;
+  --color-light-surface: #FCF9F4;
+  --color-light-surface-dim: #DCDAD5;
+  --color-light-surface-bright: #FCF9F4;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F6F3EE;
+  --color-light-surface-container: #F0EDE9;
+  --color-light-surface-container-high: #EBE8E3;
+  --color-light-surface-container-highest: #E5E2DD;
+
+  --color-light-on-surface: #1C1C19;
+  --color-light-surface-variant: #F1DEDD;
+  --color-light-on-surface-variant: #504443;
+  --color-light-outline: #827472;
+  --color-light-outline-variant: #D4C3C1;
+
+  --color-light-inverse-surface: #31302D;
+  --color-light-inverse-on-surface: #F3F0EB;
+  --color-light-inverse-primary: #EABCB8;
+
+  /* Typography */
+  --font-display: "Gelasio", "Noto Sans", Georgia, serif;
+  --font-headline: "Gelasio", "Noto Sans", Georgia, serif;
+  --font-title: "Source Sans 3", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Source Sans 3", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", "Noto Sans", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-timing-function-state: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-enter: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FCF9F4;
+  color: #1C1C19;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom typography helper classes matching Stitch token metrics */
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+
+.text-display-lg {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.14;
+  letter-spacing: -0.65px;
+  font-weight: 600;
+}
+
+.text-headline-lg-mobile {
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+
+.text-headline-lg {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.22;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+
+.text-headline-sm {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.text-title-lg {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.1px;
+  font-weight: 700;
+}
+
+.text-body-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.15px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  font-weight: 700;
+}
+
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  font-weight: 700;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+/* Smooth subtle animations for sheets & drawers */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideRight 250ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 260ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #F0EDE9 25%,
+    #F6F3EE 50%,
+    #F0EDE9 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.25s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
